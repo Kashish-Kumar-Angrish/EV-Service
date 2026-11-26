@@ -4,6 +4,7 @@ import servicesData from '../assets/servicesData'
 import { toast, ToastContainer } from 'react-toastify'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { FaArrowLeft, FaCheckCircle, FaClock, FaCreditCard, FaEnvelope, FaGasPump, FaMap, FaMapMarked, FaMapMarkedAlt, FaPhone, FaTachometerAlt, FaTimes, FaTools, FaUser, FaUserFriends, FaWatchmanMonitoring } from 'react-icons/fa'
+import { apiRequest } from '../api'
 
 const ServicesDetails = () => {
 
@@ -21,7 +22,7 @@ const ServicesDetails = () => {
     const service =
         location.state?.service ||
         servicesData.find((c) => String(c.id) === id);
-    if (!servicesData) return <div className="p-4 text-white">Car not found.</div>;
+    if (!service) return <div className="p-4 text-white">Service not found.</div>;
 
     // safe transmission label
     const transmissionLabel = servicesData.transmission
@@ -71,18 +72,19 @@ const ServicesDetails = () => {
         return service.price;
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        console.log('Booking Data:', formData);
-        toast.success('Booking confirmed!', {
-            position: 'top-right',
-            autoClose: 3000,
-            hideProgressBar: false,
-            closeOnClick: true,
-            pauseOnHover: true,
-            draggable: true,
-        });
-        setFormData(initialForm);
+        try {
+            await apiRequest('/bookings', {
+                method: 'POST',
+                token: localStorage.getItem('authToken'),
+                body: JSON.stringify({ ...formData, serviceId: service.id }),
+            });
+            toast.success('Booking confirmed!', { position: 'top-right', autoClose: 3000 });
+            setFormData(initialForm);
+        } catch (error) {
+            toast.error(error.message);
+        }
     };
 
     const handleFocus = (field) => {
@@ -172,8 +174,8 @@ const ServicesDetails = () => {
                                             <div className={carDetailStyles.inputIcon}>
                                                 <FaMapMarked />
                                             </div>
-                                            <input type="text" id='pickupLocation' name='pickupLocation' placeholder='Enter State/District' onChange={handleInputChange}
-                                                value={formData.pickupLocation} onFocus={() => handleFocus('pickupState')} onBlur={handleBlur} required className={carDetailStyles.inputField} />
+                                            <input type="text" id='pickupState' name='pickupState' placeholder='Enter State/District' onChange={handleInputChange}
+                                                value={formData.pickupState} onFocus={() => handleFocus('pickupState')} onBlur={handleBlur} required className={carDetailStyles.inputField} />
                                         </div>
                                     </div>
 
@@ -185,8 +187,8 @@ const ServicesDetails = () => {
                                             <div className={carDetailStyles.inputIcon}>
                                                 <FaClock />
                                             </div>
-                                            <input type="number" id='pickuptime' placeholder='pickup timing' name='pickuptime' onChange={handleInputChange}
-                                                value={formData.pickupTime} onFocus={() => handleFocus('pickuptime')} onBlur={handleBlur}  className={carDetailStyles.inputField} />
+                                            <input type="time" id='pickupTime' name='pickupTime' onChange={handleInputChange}
+                                                value={formData.pickupTime} onFocus={() => handleFocus('pickupTime')} onBlur={handleBlur} className={carDetailStyles.inputField} />
                                         </div>
                                     </div>
 
@@ -201,6 +203,11 @@ const ServicesDetails = () => {
                                             <input type="text" id='pickupLocation' placeholder='Enter nearest LandMark' name='pickupLocation' onChange={handleInputChange}
                                                 value={formData.pickupLocation} onFocus={() => handleFocus('pickupLocation')} onBlur={handleBlur} required className={carDetailStyles.inputField} />
                                         </div>
+                                    </div>
+
+                                    <div className='flex flex-col'>
+                                        <label htmlFor="pickupDate" className={carDetailStyles.formLabel}>Appointment Date</label>
+                                        <input type="date" id="pickupDate" name="pickupDate" min={today} value={formData.pickupDate} onChange={handleInputChange} required className={carDetailStyles.inputField} />
                                     </div>
 
                                     <div className='flex flex-col'>
@@ -237,7 +244,7 @@ const ServicesDetails = () => {
                                             <div className={carDetailStyles.inputIcon}>
                                                 <FaPhone />
                                             </div>
-                                            <input type="tel" id='phone' placeholder='Your Contact' name='Phone' onChange={handleInputChange}
+                                            <input type="tel" id='phone' placeholder='Your Contact' name='phone' onChange={handleInputChange}
                                                 value={formData.phone} onFocus={() => handleFocus('phone')} onBlur={handleBlur}  className={carDetailStyles.inputField} />
                                         </div>
                                     </div>

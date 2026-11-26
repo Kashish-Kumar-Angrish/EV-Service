@@ -1,5 +1,5 @@
-import React, { Children, useEffect, useState } from 'react'
-import { Routes, Route, useLocation } from 'react-router-dom'
+import React, { useEffect, useState } from 'react'
+import { Routes, Route, useLocation, Navigate } from 'react-router-dom'
 import Home from './pages/Home'
 import Login from './components/Login'
 import Signup from './components/Signup'
@@ -9,14 +9,14 @@ import ServiceDetailsPage from './pages/ServicesDetailsPage'
 import { FaArrowUp } from 'react-icons/fa'
 
 //protected route
-const protectedRoute = ({ Children }) => {
+const ProtectedRoute = ({ children }) => {
     const location = useLocation();
     const authToken = localStorage.getItem('authToken');
 
     if (!authToken) {
         return <Navigate to='/login' replace state={{ from: location.pathname }} />
     } else {
-        return Children;
+        return children;
     }
 }
 
@@ -47,12 +47,16 @@ const App = () => {
                 <Route path='/login' element={<Login />} />
                 <Route path='/signup' element={<Signup />} />
                 <Route path='/contact' element={<ContactPage />} />
-                <Route path='/services' element={<ServicePage />} />
+                <Route path='/services' element={
+                    <ProtectedRoute>
+                        <ServicePage />
+                    </ProtectedRoute>
+                } />
 
                 <Route path='/services/:id' element={
-                    <protectedRoute>
+                    <ProtectedRoute>
                         <ServiceDetailsPage />
-                    </protectedRoute>} />
+                    </ProtectedRoute>} />
             </Routes>
 
             {showButton && (

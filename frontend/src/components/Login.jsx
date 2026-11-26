@@ -5,6 +5,7 @@ import { FaArrowLeft, FaEye, FaEyeSlash, FaLock } from 'react-icons/fa';
 import logo from '../assets/logo.jpeg'
 import { FaUser } from 'react-icons/fa';
 import { toast, ToastContainer } from 'react-toastify';
+import { apiRequest } from '../api';
 
 const Login = () => {
 
@@ -19,23 +20,15 @@ const Login = () => {
         setIsActive(true);
     }, [])
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        console.log("login credentials", credentials);
-        localStorage.setItem('authToken', "your-authentication-token-here")
-
-        toast.success('Login Successful! Welcome back', {
-            position: 'top-right',
-            hideProgressBar: false,
-            closeOnClick: true,
-            pauseOnHover: true,
-            draggable: true,
-            theme: 'colored',
-            onClose: () => {
-                const redirectPath = '/';
-                navigate(redirectPath, { replace: true });
-            }
-        });
+        try {
+            const result = await apiRequest('/auth/login', { method: 'POST', body: JSON.stringify(credentials) });
+            localStorage.setItem('authToken', result.token);
+            toast.success('Login successful! Welcome back.', { position: 'top-right', theme: 'colored', onClose: () => navigate(Location.state?.from || '/', { replace: true }) });
+        } catch (error) {
+            toast.error(error.message, { theme: 'colored' });
+        }
     }
 
     const togglePasswordvisibility = () => {

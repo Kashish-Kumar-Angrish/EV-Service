@@ -4,6 +4,7 @@ import { FaArrowLeft, FaCheck, FaEnvelope, FaEye, FaEyeSlash, FaLock, FaUser } f
 import logo from '../assets/logo.jpeg'
 import { useNavigate } from 'react-router-dom'
 import { toast, ToastContainer } from 'react-toastify'
+import { apiRequest } from '../api'
 
 const Signup = () => {
 
@@ -22,21 +23,19 @@ const Signup = () => {
         setIsActive(true);
     }, []);
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         if (!exceptedTerms) {
             toast.error('please eccept terms and conditions', { theme: "dark" })
+            return;
         }
-
-        toast.success('Account created successfully! Welcome to PremiumDrive', {
-            position: "top-right",
-            hideProgressBar: false,
-            closeOnClick: true,
-            pauseOnHover: true,
-            draggable: true,
-            theme: 'dark',
-            onClose: () => navigate('/login')
-        });
+        try {
+            const result = await apiRequest('/auth/signup', { method: 'POST', body: JSON.stringify(formData) });
+            localStorage.setItem('authToken', result.token);
+            toast.success('Account created successfully!', { position: 'top-right', autoClose: 1200, theme: 'dark', onClose: () => navigate('/') });
+        } catch (error) {
+            toast.error(error.message, { theme: 'dark' });
+        }
     }
 
     const togglePasswordVisibility = () => {
@@ -144,7 +143,7 @@ const Signup = () => {
                         {/*Terms And conditions */}
                         <div className='flex items-start mt-2 sm:mt-3 md:mt-4'>
                             <div className='flex items-center h-5 mt-0.5 sm:mt-1'>
-                                <input type="chechbox" id='terms' name='terms' checked={exceptedTerms} onChange={() => { setExceptedTerms(e.target.checked) }} className={signupStyles.form.checkbox} style={{ boxShadow: 'none', cursor: "pointer" }} />
+                                <input type="checkbox" id='terms' name='terms' checked={exceptedTerms} onChange={(e) => setExceptedTerms(e.target.checked)} className={signupStyles.form.checkbox} style={{ boxShadow: 'none', cursor: "pointer" }} />
                             </div>
                             <div className='ml-2 sm:ml-3 text-xs sm:text-sm'>
                                 <label htmlFor="terms" className={signupStyles.form.checkboxLabel}>

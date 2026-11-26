@@ -1,6 +1,8 @@
 import React, { useState } from 'react'
 import { contactPageStyles as styles } from '../assets/dummyStyles'
 import { FaCalendarAlt, FaClock, FaEnvelope, FaMapMarkedAlt, FaWhatsapp, FaRegPaperPlane, FaUser, FaPhone, FaCar, FaComment } from 'react-icons/fa';
+import { toast } from 'react-toastify';
+import { apiRequest } from '../api';
 
 const Contact = () => {
 
@@ -32,17 +34,15 @@ const Contact = () => {
     }
 
     //What's app Api
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        const whatsappMessage =
-            `Name: ${formData.name}%0A` +
-            `Email: ${formData.email}%0A` +
-            `Phone: ${formData.phone}%0A` +
-            `Car Type: ${formData.carType}%0A` +
-            `Message: ${formData.message}`;
-        window.open(`https://wa.me/+918299431275?text=${whatsappMessage}`, '_blank');
-
-        setFormData({ name: '', email: '', phone: '', carType: '', message: '' });
+        try {
+            await apiRequest('/contact', { method: 'POST', body: JSON.stringify({ ...formData, serviceType: formData.carType || formData.serviceType }) });
+            toast.success('Your message has been received.');
+            setFormData({ name: '', email: '', phone: '', serviceType: '', carType: '', message: '' });
+        } catch (error) {
+            toast.error(error.message);
+        }
     };
 
     return (

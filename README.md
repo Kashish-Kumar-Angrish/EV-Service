@@ -41,7 +41,9 @@ schedule service appointments — all from one clean interface.
 - MongoDB
 
 **Deployment**
-- Frontend: Vercel
+- Frontend: Vercel (set the project Root Directory to `frontend`)
 - Backend: (your backend hosting — e.g. Render / Railway)
+
+The frontend includes a Vercel rewrite so client-side routes continue to work when opened or refreshed directly.
 
 ## 🏗️ Architecture

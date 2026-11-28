@@ -9,7 +9,10 @@ import contactRoutes from './routes/contact.js';
 
 if (!process.env.MONGODB_URI || !process.env.JWT_SECRET) throw new Error('Set MONGODB_URI and JWT_SECRET in backend/.env.');
 const app = express();
-const origins = (process.env.CLIENT_ORIGIN || 'http://localhost:5173').split(',').map((origin) => origin.trim());
+const origins = [...new Set([
+  'http://localhost:5173',
+  ...(process.env.CLIENT_ORIGIN || '').split(',').map((origin) => origin.trim()).filter(Boolean),
+])];
 app.disable('x-powered-by');
 app.use(cors({ origin: origins }));
 app.use(express.json({ limit: '20kb' }));

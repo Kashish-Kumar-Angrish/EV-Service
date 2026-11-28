@@ -9,12 +9,28 @@ import contactRoutes from './routes/contact.js';
 
 if (!process.env.MONGODB_URI || !process.env.JWT_SECRET) throw new Error('Set MONGODB_URI and JWT_SECRET in backend/.env.');
 const app = express();
-const origins = [...new Set([
+const configuredOrigins = (process.env.CLIENT_ORIGIN || '')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean)
+  .map((origin) => {
+    try {
+      return new URL(origin).origin;
+    } catch {
+      throw new Error(`Invalid origin in CLIENT_ORIGIN: ${origin}`);
+    }
+  });
+const origins = new Set([
   'http://localhost:5173',
-  ...(process.env.CLIENT_ORIGIN || '').split(',').map((origin) => origin.trim()).filter(Boolean),
-])];
+  'https://ev-service-lemon.vercel.app',
+  ...configuredOrigins,
+]);
 app.disable('x-powered-by');
-app.use(cors({ origin: origins }));
+app.use(cors({
+  origin(origin, callback) {
+    callback(null, !origin || origins.has(origin));
+  },
+}));
 app.use(express.json({ limit: '20kb' }));
 app.get('/api/health', (_req, res) => res.json({ status: 'ok' }));
 app.use('/api/auth', rateLimit({ windowMs: 15 * 60 * 1000, limit: 30 }), authRoutes);

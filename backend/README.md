@@ -9,7 +9,7 @@ Express and MongoDB API for the React app.
 3. Copy `.env.example` to `.env` and set `MONGODB_URI` and a long random `JWT_SECRET`.
 4. Run `npm run dev` for development or `npm start` to run the API.
 
-The API listens on port 5000 by default. Set `CLIENT_ORIGIN` to the deployed frontend origin; multiple allowed origins can be comma separated. `http://localhost:5173` is also allowed for local development. In the frontend, set `VITE_API_URL` to the API base URL (including `/api`) when the API is not at `http://localhost:5000/api`.
+The API listens on port 5000 by default. In the backend host, set `CLIENT_ORIGIN` to the deployed frontend origin (for example, `https://ev-service-lemon.vercel.app`); multiple allowed origins can be comma separated. `http://localhost:5173` is also allowed for local development. In the Vercel project settings, set `VITE_API_URL` to the deployed API base URL including `/api` (for example, `https://your-api-host/api`), then redeploy the frontend. The default local API URL is only for local development.
 
 ## Routes
 

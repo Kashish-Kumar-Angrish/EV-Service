@@ -9,7 +9,7 @@ const Testimonial = () => {
             <div className={styles.innerContainer}>
 
                 {/*Header */}
-                <div className={styles.headerContainer}>
+                <div className={styles.headerContainer} data-home-section-heading>
                     <div className={styles.badge}>
                         <FaCar className={`${styles.quoteIcon} mr-2`} />
                         <span className={styles.badgeText}>Customer Exprience</span>
@@ -33,7 +33,7 @@ const Testimonial = () => {
                 </div>
 
                 {/*Testimonial Card */}
-                <div className={styles.grid}>
+                <div className={styles.grid} data-home-testimonials-grid>
                     {testimonials.map((t, index) => {
                         const shape = styles.cardShapes[index % styles.cardShapes.length];
                         const iconComponent = styles.icons[index % styles.icons.length];
@@ -42,6 +42,7 @@ const Testimonial = () => {
                             <div
                                 key={t.id}
                                 className={styles.card}
+                                data-home-testimonial-card
                                 style={{
                                     clipPath: "polygon(0% 10%, 10% 0%, 100% 0%, 100% 90%, 90% 100%, 0% 100%)",
                                     background:
@@ -98,7 +99,7 @@ const Testimonial = () => {
 
                 {/*Stats Section */}
                 <div className={styles.statsContainer}>
-                    <div className={styles.statsGrid}>
+                    <div className={styles.statsGrid} data-home-stats>
                         <div className={styles.statItem}>
                             <div className={styles.statValue(styles.statColors.value[0])}>10K+</div>
                             <div className={styles.statLabel(styles.statColors.label[0])}>
@@ -127,7 +128,7 @@ const Testimonial = () => {
                 </div>
 
                 {/*CTA */}
-                <div className={styles.ctaContainer}>
+                <div className={styles.ctaContainer} data-home-cta>
                     <h2 className={styles.ctaTitle}>Ready for your Premium Experience</h2>
                     <p className={styles.ctaText}>Join Thousand of satisfied customers who have experienced our Premium fleet and exceptional services</p>
                     <a href="/cars" className={styles.ctaButton}>Book your Luxury services</a>

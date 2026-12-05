@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { homeCarsStyles as styles } from '../assets/dummyStyles'
 import servicesData from '../assets/servicesData'
 import { Zap, Wrench, Clock, Shield, BadgeCheck, ArrowRight, } from 'lucide-react'
@@ -7,13 +7,7 @@ import { useNavigate } from 'react-router-dom'
 const HomeServices = () => {
 
     const navigate = useNavigate()
-    const [animateCards, setAnimateCards] = useState(false);
     const [hoverCards, setHoveredCard] = useState(null);
-
-    useEffect(() => {
-        const timer = setTimeout(() => setAnimateCards(true), 300);
-        return () => clearTimeout(timer);
-    }, []);
 
     const handleImageError = (e) => {
         const wrapper = e.target.parentNode;
@@ -31,7 +25,7 @@ const HomeServices = () => {
         <div className={styles.container}>
 
             {/*Header*/}
-            <div className={styles.headerContainer}>
+            <div className={styles.headerContainer} data-home-section-heading>
                 <div className={styles.premiumBadge}>
                     <Zap className='w-4 h-4 text-amber-400 mr-2' />
                     <span className={styles.premiumBadge}>Feet Care Selection</span>
@@ -41,7 +35,7 @@ const HomeServices = () => {
             </div>
 
             {/*Service Section*/}
-            <div className={styles.grid}>
+            <div className={styles.grid} data-home-services-grid>
                 {visibleServices.map((servicesData, idx) => {
                     const patternStyle = styles.cardPatterns[idx % styles.cardPatterns.length];
                     const borderStyle = styles.borderGradients[idx % styles.borderGradients.length];
@@ -51,12 +45,11 @@ const HomeServices = () => {
                         key={servicesData.id}
                         onMouseEnter={() => setHoveredCard(servicesData.id)}
                         onMouseLeave={() => setHoveredCard(null)}
-                        className={`${styles.card} ${patternStyle} border ${borderStyle} ${animateCards ? 'opacity-100' : 'opacity-0 translate-y-10'
-                            } hover:shadow-2xl hover:-translate-y-3`}
+                        data-home-service-card
+                        className={`${styles.card} ${patternStyle} border ${borderStyle} hover:shadow-2xl hover:-translate-y-3`}
                         style={{
                             clipPath: 'polygon(0% 15%, 15% 0%, 100% 0%, 100% 85%, 85% 100%, 0% 100%)',
-                            transformStyle: 'preserve-3d',
-                            transitionDelay: `${animateCards ? idx * 100 : 0}ms`
+                            transformStyle: 'preserve-3d'
                         }}
                     >
                         <div className={styles.borderOverlay} />

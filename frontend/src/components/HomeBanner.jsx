@@ -66,6 +66,7 @@ export default function HeroSleek() {
                     <img
                         src={img1}
                         alt="Futuristic car"
+                        data-home-hero-image
                         className="w-full h-full object-cover object-center opacity-95"
                     />
 
@@ -132,7 +133,7 @@ export default function HeroSleek() {
                 </svg>
 
                 {/* Refined glass CTA card */}
-                <div className={styles.ctaContainer}>
+                <div className={styles.ctaContainer} data-home-hero-copy>
                     <div className={styles.ctaCard}>
                         <div>
                             <p className={styles.subtitle}>Ev Service</p>

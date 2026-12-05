@@ -7,6 +7,7 @@ EV Service is a full-stack electric vehicle servicing platform for browsing EV s
 ## Features
 
 - Responsive React interface with dedicated home, service, login, signup, and contact pages
+- GSAP-powered homepage entrance and scroll-reveal animations, with reduced-motion support
 - 20 EV service options, including battery checks, charging setup, repairs, inspection, cleaning, and roadside assistance
 - User registration and login with JWT authentication
 - Protected service and booking routes
@@ -24,6 +25,7 @@ EV Service is a full-stack electric vehicle servicing platform for browsing EV s
 - Vite 8
 - React Router
 - Tailwind CSS 4
+- GSAP with `@gsap/react` and ScrollTrigger
 - React Icons
 - React Toastify
 
@@ -44,6 +46,7 @@ EV-Service/
 ├── frontend/
 │   ├── public/
 │   └── src/
+│       ├── animations/
 │       ├── assets/
 │       ├── components/
 │       ├── pages/

@@ -1,4 +1,3 @@
-import React from 'react'
 import { footerStyles as styles } from '../assets/dummyStyles'
 import { Link } from 'react-router-dom'
 import logo from '../assets/logo.jpeg'
@@ -14,8 +13,8 @@ const Footer = () => {
             </div>
 
             <div className={styles.innerContainer}>
-                <div className={styles.grid}>
-                    <div className={styles.brandSection}>
+                <div className={styles.grid} data-home-footer-grid>
+                    <div className={styles.brandSection} data-home-footer-column>
                         <Link to="/" className='flex items-center'>
                             <div className={styles.logoContainer}>
                                 <img src={logo} alt="logo" className="h-[2em] w-auto block" style={{ display: 'block', objectFit: "contain" }} />
@@ -41,7 +40,7 @@ const Footer = () => {
                     </div>
 
                     {/* Quick Links Section */}
-                    <div>
+                    <div data-home-footer-column>
                         <h3 className={styles.sectionTitle}>
                             Quick Links
                             <span className={styles.underline} />
@@ -61,7 +60,7 @@ const Footer = () => {
                     </div>
 
                     {/*Contact Details */}
-                    <div>
+                    <div data-home-footer-column>
                         <h3 className={styles.sectionTitle}>
                             ContactUS
                             <span className={styles.underline} />
@@ -94,7 +93,7 @@ const Footer = () => {
                     </div>
 
                     {/*News Letter */}
-                    <div>
+                    <div data-home-footer-column>
                         <h3 className={styles.sectionTitle}>
                             Newsletter
                             <span className={styles.underline}></span>

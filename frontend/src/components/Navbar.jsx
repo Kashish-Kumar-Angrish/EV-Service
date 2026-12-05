@@ -100,7 +100,7 @@ const Navbar = () => {
     }
 
     return (
-        <nav className={`${styles.nav.base} ${scrolled ? styles.nav.scrolled : styles.nav.notScrolled}`} aria-label='Main navigation' >
+        <nav data-home-nav className={`${styles.nav.base} ${scrolled ? styles.nav.scrolled : styles.nav.notScrolled}`} aria-label='Main navigation' >
             <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
                 <div className='flex justify-center'>
                     <div className={`${styles.floatingNav.base} ${scrolled ? styles.floatingNav.scrolled : styles.floatingNav.notScrolled

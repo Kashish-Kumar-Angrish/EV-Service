@@ -54,7 +54,7 @@ const Login = () => {
 
             <a href="/" className={loginStyles.backButton}>
                 <FaArrowLeft className='text-sm sm:text-base' />
-                <span className="font-medium text-xs sm:text-sm">Backt to Home</span>
+                <span className="font-medium text-xs sm:text-sm">Back to Home</span>
             </a>
 
             {/*Login Card */}
